@@ -1,4 +1,5 @@
 import { createServerSupabase } from "@/lib/supabase/server";
+import { BarChart3, CheckCircle2, Clock3, XCircle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default async function AdminDashboardPage() {
@@ -33,44 +34,67 @@ export default async function AdminDashboardPage() {
   const pct = eleg > 0 ? Math.round(((aval ?? 0) / eleg) * 100) : 0;
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-8 p-6 md:p-8">
       <div>
-        <h1 className="text-2xl font-bold">Monitoramento</h1>
-        <p className="text-muted-foreground">Indicadores gerais da avaliação</p>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Monitoramento</h1>
+        <p className="mt-1 text-muted-foreground">Indicadores gerais da avaliação</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-2">
+        <Card className="transition-shadow hover:shadow-soft-lg">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Inscritos</CardTitle>
+            <span className="rounded-md bg-primary/10 p-2 text-primary">
+              <BarChart3 className="h-4 w-4" aria-hidden />
+            </span>
           </CardHeader>
-          <CardContent className="text-2xl font-bold">{total ?? 0}</CardContent>
+          <CardContent>
+            <p className="font-display text-3xl font-semibold tabular-nums">{total ?? 0}</p>
+          </CardContent>
         </Card>
-        <Card>
-          <CardHeader className="pb-2">
+        <Card className="transition-shadow hover:shadow-soft-lg">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Desclassificados</CardTitle>
+            <span className="rounded-md bg-destructive/10 p-2 text-destructive">
+              <XCircle className="h-4 w-4" aria-hidden />
+            </span>
           </CardHeader>
-          <CardContent className="text-2xl font-bold">{desc ?? 0}</CardContent>
+          <CardContent>
+            <p className="font-display text-3xl font-semibold tabular-nums">{desc ?? 0}</p>
+          </CardContent>
         </Card>
-        <Card>
-          <CardHeader className="pb-2">
+        <Card className="transition-shadow hover:shadow-soft-lg">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Avaliados</CardTitle>
+            <span className="rounded-md bg-emerald-500/10 p-2 text-emerald-700 dark:text-emerald-400">
+              <CheckCircle2 className="h-4 w-4" aria-hidden />
+            </span>
           </CardHeader>
-          <CardContent className="text-2xl font-bold">{aval ?? 0}</CardContent>
+          <CardContent>
+            <p className="font-display text-3xl font-semibold tabular-nums">{aval ?? 0}</p>
+          </CardContent>
         </Card>
-        <Card>
-          <CardHeader className="pb-2">
+        <Card className="transition-shadow hover:shadow-soft-lg">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Em avaliação</CardTitle>
+            <span className="rounded-md bg-amber-500/10 p-2 text-amber-700 dark:text-amber-400">
+              <Clock3 className="h-4 w-4" aria-hidden />
+            </span>
           </CardHeader>
-          <CardContent className="text-2xl font-bold">{em ?? 0}</CardContent>
+          <CardContent>
+            <p className="font-display text-3xl font-semibold tabular-nums">{em ?? 0}</p>
+          </CardContent>
         </Card>
       </div>
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Progresso estimado</CardTitle>
+          <CardTitle className="font-display text-lg">Progresso estimado</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="h-3 w-full overflow-hidden rounded-full bg-muted">
-            <div className="h-full bg-primary transition-all" style={{ width: `${Math.min(100, pct)}%` }} />
+          <div className="h-3 w-full overflow-hidden rounded-full bg-muted shadow-inner">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all"
+              style={{ width: `${Math.min(100, pct)}%` }}
+            />
           </div>
           <p className="mt-2 text-sm text-muted-foreground">
             {pct}% dos elegíveis com ciclo encerrado (aproximação por status “Avaliado”).
@@ -80,13 +104,13 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Aguardando 3º avaliador</CardTitle>
+            <CardTitle className="font-display text-lg">Aguardando 3º avaliador</CardTitle>
           </CardHeader>
           <CardContent className="text-3xl font-bold">{ag3 ?? 0}</CardContent>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Avaliadores com pendências</CardTitle>
+            <CardTitle className="font-display text-lg">Avaliadores com pendências</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="text-sm text-muted-foreground">

@@ -18,7 +18,7 @@ import { Label } from "@/components/ui/label";
 import { actionDesclassificar, actionReclassificar } from "@/app/actions/admin";
 import { toast } from "sonner";
 
-export function ProjetosClient({ initial }: { initial: Projeto[] }) {
+export function ProjetosClient({ initial, municipiosSertao }: { initial: Projeto[]; municipiosSertao: string[] }) {
   const [municipio, setMunicipio] = useState("");
   const [fase, setFase] = useState<ProjetoFase | "">("");
   const [setor, setSetor] = useState("");
@@ -39,7 +39,18 @@ export function ProjetosClient({ initial }: { initial: Projeto[] }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
-        <Input placeholder="Município" value={municipio} onChange={(e) => setMunicipio(e.target.value)} className="max-w-xs" />
+        <select
+          value={municipio}
+          onChange={(e) => setMunicipio(e.target.value)}
+          className="h-10 w-full max-w-xs rounded-md border border-input bg-background px-3 text-sm"
+        >
+          <option value="">Município (todos)</option>
+          {municipiosSertao.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
+        </select>
         <Input placeholder="Fase (IDEACAO/VALIDACAO)" value={fase} onChange={(e) => setFase(e.target.value as ProjetoFase)} className="max-w-xs" />
         <Input placeholder="Setor" value={setor} onChange={(e) => setSetor(e.target.value)} className="max-w-xs" />
         <Input placeholder="Status" value={status} onChange={(e) => setStatus(e.target.value as ProjetoStatus)} className="max-w-xs" />

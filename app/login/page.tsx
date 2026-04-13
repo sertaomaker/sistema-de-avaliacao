@@ -5,7 +5,13 @@ export const dynamic = "force-dynamic";
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center">Carregando…</div>}>
+    <Suspense
+      fallback={
+        <div className="mesh-bg flex min-h-screen items-center justify-center">
+          <p className="text-sm text-muted-foreground">Carregando…</p>
+        </div>
+      }
+    >
       <LoginForm />
     </Suspense>
   );

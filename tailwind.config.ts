@@ -11,6 +11,11 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+      },
+      boxShadow: {
+        soft: "0 2px 8px -2px hsl(24 18% 11% / 0.06), 0 8px 24px -8px hsl(24 18% 11% / 0.08)",
+        "soft-lg": "0 4px 12px -2px hsl(24 18% 11% / 0.07), 0 16px 40px -12px hsl(24 18% 11% / 0.12)",
       },
       colors: {
         border: "hsl(var(--border))",

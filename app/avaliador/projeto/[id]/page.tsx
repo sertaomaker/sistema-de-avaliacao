@@ -24,13 +24,13 @@ export default async function AvaliadorProjetoPage({
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">{projeto.nome_projeto}</h1>
-        <p className="text-muted-foreground">
+        <h1 className="font-display text-balance text-2xl font-semibold tracking-tight sm:text-3xl">{projeto.nome_projeto}</h1>
+        <p className="mt-2 text-muted-foreground">
           {projeto.nome_responsavel} — {projeto.municipio} — {projeto.fase}
         </p>
       </div>
       {projeto.url_video_pitch && (
-        <div className="aspect-video w-full overflow-hidden rounded-lg border bg-black">
+        <div className="aspect-video w-full overflow-hidden rounded-xl border border-border/80 bg-black shadow-soft">
           <iframe title="pitch" className="h-full w-full" src={projeto.url_video_pitch} allowFullScreen />
         </div>
       )}

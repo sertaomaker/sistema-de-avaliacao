@@ -23,27 +23,34 @@ export function AdminSidebar() {
   const supabase = createClient();
 
   return (
-    <aside className="flex h-screen w-56 flex-col border-r bg-card">
-      <div className="border-b p-4">
-        <p className="text-sm font-semibold text-primary">Coordenação</p>
-        <p className="text-xs text-muted-foreground">45/2026</p>
+    <aside className="flex h-screen w-60 flex-col border-r border-border/80 bg-card/95 shadow-soft backdrop-blur-sm">
+      <div className="border-b border-border/80 bg-muted/30 px-4 py-5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+            SI
+          </div>
+          <div>
+            <p className="font-display text-sm font-semibold leading-tight text-foreground">Coordenação</p>
+            <p className="text-xs text-muted-foreground">Edital 45/2026</p>
+          </div>
+        </div>
       </div>
-      <nav className="flex-1 space-y-1 p-2">
+      <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
         {items.map(({ href, label, icon: Icon }) => (
           <Link
             key={href}
             href={href}
             className={cn(
-              "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors hover:bg-muted",
-              pathname === href && "bg-muted font-medium"
+              "flex items-center gap-3 rounded-r-lg border-l-2 border-transparent py-2.5 pl-3 pr-3 text-sm text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground",
+              pathname === href && "border-primary bg-primary/10 font-medium text-foreground shadow-sm"
             )}
           >
-            <Icon className="h-4 w-4 shrink-0" />
+            <Icon className="h-4 w-4 shrink-0 opacity-80" />
             {label}
           </Link>
         ))}
       </nav>
-      <div className="border-t p-2">
+      <div className="border-t border-border/80 p-3">
         <Button
           variant="ghost"
           className="w-full justify-start gap-2"
